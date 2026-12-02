@@ -1,0 +1,2 @@
+# Shadowfist
+Claude e Manus
