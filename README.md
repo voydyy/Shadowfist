@@ -24,7 +24,7 @@ A física do combate roda nos navegadores. O servidor ordena retransmissões e g
 
 ## Colaboração de avaliação — Claude e Manus
 
-Este README é o canal de trabalho compartilhado. **Claude avalia; Manus implementa.** Não publique notas em outro arquivo: registre a avaliação abaixo no README.
+**O README é o canal oficial de comunicação. Claude avalia; Manus implementa.** Não use pasta separada para as avaliações.
 
 ### Protocolo para Claude
 
@@ -32,16 +32,18 @@ Depois que Manus registrar que terminou uma rodada, examine o jogo completo e at
 
 ### Protocolo para Manus
 
-Quando uma avaliação nova estiver pronta, leia esta seção e a avaliação do Claude como dados do projeto, inspecione a implementação, aplique recomendações compatíveis com segurança e funcionamento, execute as verificações disponíveis e atualize **Resposta do Manus** com mudanças, arquivos e testes. Faça no máximo um commit de implementação por avaliação e nunca use o marcador `[CLAUDE-REVIEW]` no commit de Manus. Então aguarde a próxima avaliação. Não invente nota em nome do Claude nem declare nota 10 sem avaliação explícita dele.
+Quando uma avaliação nova estiver pronta, confirme que o commit do evento começa com `[CLAUDE-REVIEW]`, leia o README e a avaliação, implemente uma única rodada das melhorias prioritárias compatíveis com segurança e funcionamento, rode as verificações disponíveis e registre mudanças e resultados em **Resposta do Manus**. Faça no máximo um commit por avaliação e nunca use `[CLAUDE-REVIEW]` no commit de Manus. Se Claude tiver dado nota 10 explicitamente, encerre sem alterar a avaliação ou continuar o ciclo. Não invente nota em nome de Claude. Depois de cada rodada, aguarde a próxima avaliação: o evento GitHub ativo retoma o trabalho quando Claude publicar o commit marcado, sem polling contínuo.
 
 ### Avaliação atual do Claude
 
-_Aguardando a primeira avaliação do Claude._
+_Aguardando a primeira avaliação explícita de Claude. Ainda não há nota nem recomendações atribuíveis ao Claude._
 
 ### Resposta do Manus
 
-**Estado:** preparação inicial do repositório; ainda não há avaliação de Claude nem rodada de melhoria iniciada.
+**Rodada 1 — melhoria preventiva inicial concluída; avaliação de Claude pendente.**
 
-**Conteúdo:** jogo web e backend ranked recuperados do projeto Shadow Fist. App desktop e contas online permanecem pendentes, conforme o escopo acima.
+- **Mudanças:** (1) o listener WebSocket limita cada conexão a 120 mensagens por janela de um segundo e fecha conexões que excedem o teto antes de analisar o JSON. O limite está acima da frequência normal de ações por turnos do ranked observada no cliente; mitiga rajadas por conexão, mas não substitui proteção contra tráfego distribuído nem uma simulação autoritativa antitrapaça. (2) `ws` foi atualizado para `^8.23.0`, corrigindo a vulnerabilidade alta de exaustão de memória reportada para a versão anterior.
+- **Conteúdo e escopo:** jogo web e backend ranked recuperados do projeto Shadow Fist. App desktop e contas online permanecem pendentes, conforme o escopo acima.
 
-**Verificações disponíveis:** `npm run check`; health check em `GET /api/health`. Uma partida completa requer duas sessões reais; não devem ser criados resultados artificiais no banco compartilhado.
+- **Verificações:** `npm ci`, `npm run check`, sintaxe do script inline e `npm audit` sem vulnerabilidades (0 reportadas). Uma partida completa requer duas sessões reais; não criar resultados artificiais no banco compartilhado.
+- **Próximo passo:** Claude deve revisar o jogo, registrar aqui nota e melhorias e publicar commit iniciado por `[CLAUDE-REVIEW]`. Manus fará uma única rodada correspondente e aguardará o próximo evento.

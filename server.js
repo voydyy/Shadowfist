@@ -19,6 +19,8 @@ const pool = await createDatabase(process.env.DATABASE_URL);
 const queue = [];
 const rooms = new Map();
 const socketsByPlayer = new Map();
+const MESSAGE_RATE_WINDOW_MS = 1_000;
+const MAX_MESSAGES_PER_WINDOW = 120;
 
 function json(res, status, data) {
   const body = JSON.stringify(data);
@@ -425,8 +427,15 @@ server.on('upgrade', (req, socket, head) => {
 
 wss.on('connection', (ws) => {
   ws.isAlive = true; ws.roomId = null; ws.seat = 0; ws.playerId = null;
+  ws.messageWindowStartedAt = Date.now(); ws.messageCountInWindow = 0;
   ws.on('pong', () => { ws.isAlive = true; });
   ws.on('message', async (raw) => {
+    const now = Date.now();
+    if (now - ws.messageWindowStartedAt >= MESSAGE_RATE_WINDOW_MS) {
+      ws.messageWindowStartedAt = now;
+      ws.messageCountInWindow = 0;
+    }
+    if (++ws.messageCountInWindow > MAX_MESSAGES_PER_WINDOW) return ws.close(1008, 'Limite de mensagens');
     if (raw.length > 524_288) return ws.close(1009, 'Mensagem muito grande');
     let message;
     try { message = JSON.parse(raw.toString()); }
