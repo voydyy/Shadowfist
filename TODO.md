@@ -1,0 +1,7 @@
+# Resultados necessários
+
+- [x] **Busca exclusiva de jogadores reais** — O modo ranked encontra e conecta somente dois jogadores reais simultaneamente online. Fantasmas, pools locais/remotas e oponentes sintéticos nunca iniciam nem substituem uma partida ranked. Quando não houver adversário, ou a conexão falhar, o jogador vê o estado da fila/erro e pode cancelar ou tentar novamente; não existe fallback para bot.
+- [x] **Partida online sincronizada e recuperável** — A sala ranked só começa após os dois jogadores confirmarem. As decisões dos pupilos são transmitidas entre os dois clientes; abandono, desconexão temporária e reconexão encerram ou retomam a sala conforme o estado, sem converter o adversário em bot. Cancelamento antes do início não altera o rating.
+- [x] **Rating e classificação compartilhados sem Firebase manual** — Perfil, rating e resultados ranked ficam no backend e banco gerenciados, sem exigir que o usuário configure manualmente Firebase, projeto ou credenciais. A classificação mostra dados do servidor e o jogo exibe status e rating online. Só partidas com o mesmo vencedor informado pelos dois participantes alteram Elo; divergência ou resultado não confirmado não pontua.
+
+O runtime HTTP, o MySQL gerenciado, o leaderboard e os handshakes WebSocket público e de Preview foram verificados. Para experimentar uma partida completa, abra o Preview em duas sessões independentes; não criamos partidas artificiais de teste para evitar gravar perfis ou ratings fictícios no banco compartilhado.
